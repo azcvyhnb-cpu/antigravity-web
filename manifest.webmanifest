@@ -1,17 +1,17 @@
 {
   "id": "/antigravity-web/",
-  "name": "Antigravity for Android",
+  "name": "Antigravity Web Studio",
   "short_name": "Antigravity",
-  "description": "ดาวน์โหลดและติดตั้ง Antigravity v2.40.1 (ARM64) พร้อมช่องด้านข้างใน Chrome สำหรับติดตั้งและสร้างทางลัด",
+  "description": "Antigravity Web AI & Coding IDE (PWA) — แชท AI, จัดการไฟล์, เขียนโค้ด และรันพรีวิวสดบน Chrome",
   "lang": "th",
   "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",
   "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
   "orientation": "any",
-  "background_color": "#0b0d12",
-  "theme_color": "#0b0d12",
-  "categories": ["developer", "utilities", "productivity"],
+  "background_color": "#0c0e14",
+  "theme_color": "#0c0e14",
+  "categories": ["developer", "productivity", "utilities"],
   "icons": [
     {
       "src": "./icons/icon-192.png",
@@ -34,17 +34,21 @@
   ],
   "shortcuts": [
     {
-      "name": "ติดตั้ง APK v2.40.1",
-      "short_name": "ติดตั้ง APK",
-      "description": "ดาวน์โหลดไฟล์ Antigravity-v2.40.1.apk ทันที",
-      "url": "./?action=install-apk",
+      "name": "แชท AI ใหม่",
+      "short_name": "แชทใหม่",
+      "url": "./?action=new-chat",
       "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "name": "เปิดช่องด้านข้าง",
-      "short_name": "ช่องด้านข้าง",
-      "description": "เปิดช่องด้านข้างสำหรับติดตั้งและสร้างทางลัด",
-      "url": "./?panel=open",
+      "name": "เปิด Code Editor",
+      "short_name": "โค้ด",
+      "url": "./?view=editor",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "เปิด Live Preview",
+      "short_name": "พรีวิว",
+      "url": "./?view=preview",
       "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]

@@ -2,15 +2,14 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0d12" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c0e14" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Antigravity" />
-  <meta name="description" content="ดาวน์โหลดและติดตั้ง Antigravity v2.40.1 สำหรับ Android ARM64 พร้อมช่องด้านข้างใน Chrome สำหรับติดตั้งและสร้างทางลัด" />
-
-  <title>Antigravity v2.40.1 — เว็บติดตั้งและสร้างทางลัด Chrome</title>
+  <meta name="description" content="Antigravity Web Studio — แอปเว็บ AI & Coding IDE (PWA) แชท AI, จัดการไฟล์, เขียนโค้ด และรันพรีวิวสดบน Chrome" />
+  <title>Antigravity Web Studio</title>
 
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
@@ -18,180 +17,203 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Top Bar -->
-  <header class="topbar">
-    <div class="brand">
-      <img src="./icons/icon-192.png" alt="Antigravity Logo" />
-      <div class="brand-text">
-        <span class="brand-title">Antigravity</span>
-        <span class="brand-sub">Android ARM64 · v2.40.1 Web Portal</span>
-      </div>
-    </div>
-    <div class="topbar-actions">
-      <button id="btnTogglePanel" class="btn-sidebar-toggle" type="button" aria-label="เปิดหรือปิดช่องด้านข้าง">
-        <span>◧</span>
-        <span>ช่องด้านข้าง Chrome</span>
-      </button>
-    </div>
-  </header>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
 
-  <div class="layout">
-    <!-- Main Page Content -->
-    <main class="main">
-      <section class="hero">
-        <div class="hero-top">
-          <img class="hero-icon" src="./icons/icon-512.png" alt="Antigravity App Icon" />
-          <div style="flex:1; min-width:220px;">
-            <div class="badge-row">
-              <span class="badge live"><span class="dot"></span>พร้อมดาวน์โหลด · GitHub CDN</span>
-              <span class="badge">v2.40.1</span>
-              <span class="badge">Android ARM64 · 132 MB</span>
-            </div>
-            <h1>Antigravity for Android</h1>
-            <p>
-              ไฟล์แอป Antigravity ตัวล่าสุดบนเครื่อง พร้อมระบบเว็บ PWA ที่รองรับปุ่ม
-              <strong>ติดตั้งแอป</strong> และ <strong>สร้างทางลัดบน Chrome</strong> ทันทีในคลิกเดียว
-            </p>
-          </div>
+    <!-- LEFT SIDEBAR (ช่องด้านข้างใน Chrome — แชท · ไฟล์ · ติดตั้ง & สร้างทางลัด) -->
+    <aside id="sidebar" class="sidebar" aria-label="ช่องด้านข้าง Antigravity">
+      <div class="sb-head">
+        <div class="sb-brand">
+          <img src="./icons/icon-192.png" alt="Antigravity" />
+          <span class="sb-brand-name">Antigravity</span>
+          <span class="sb-brand-tag">WEB</span>
         </div>
-
-        <div class="cta-row">
-          <a
-            id="heroApkBtn"
-            class="btn btn-primary"
-            href="https://github.com/azcvyhnb-cpu/antigravity-web/releases/download/v2.40.1/Antigravity-v2.40.1.apk"
-            download="Antigravity-v2.40.1.apk"
-          >
-            ⬇ ติดตั้งแอป (APK v2.40.1)
-          </a>
-          <button id="heroShortcutBtn" class="btn btn-shortcut" type="button">
-            ＋ ติดตั้งเว็บ &amp; สร้างทางลัด Chrome
-          </button>
-        </div>
-      </section>
-
-      <section class="grid">
-        <article class="card">
-          <h2>📦 ข้อมูลไฟล์ APK</h2>
-          <div class="kv"><span>ชื่อไฟล์</span><code>Antigravity-v2.40.1.apk</code></div>
-          <div class="kv"><span>เวอร์ชัน</span><code>2.40.1</code></div>
-          <div class="kv"><span>ขนาดไฟล์</span><code>132 MB (137,991,464 B)</code></div>
-          <div class="kv"><span>สถาปัตยกรรม</span><code>Android ARM64 (aarch64)</code></div>
-          <div class="kv"><span>โฮสต์ไฟล์</span><code>GitHub Releases CDN</code></div>
-          <div id="copyShaBox" class="hash-box" title="แตะเพื่อคัดลอก SHA-256">
-            SHA-256: e4c85798c93bc3403b9ea8b3fce4bfa0126719ddd8b0e9dcfa4728a7b703b67e
-          </div>
-        </article>
-
-        <article class="card">
-          <h2>⚡ วิธีติดตั้งและสร้างทางลัดใน Chrome</h2>
-          <ol class="steps-list">
-            <li><strong>สร้างทางลัดบนหน้าจอหลัก:</strong> เปิด <strong>ช่องด้านข้าง</strong> ด้านขวาแล้วกด <strong>สร้างทางลัด / ติดตั้งเว็บ</strong> (หรือแตะ <code>⋮</code> ใน Chrome → <em>เพิ่มลงในหน้าจอหลัก</em>)</li>
-            <li><strong>ติดตั้งไฟล์ APK:</strong> กดปุ่ม <strong>ติดตั้งแอป (APK v2.40.1)</strong> เพื่อดาวน์โหลดไฟล์ 132 MB แล้วแตะเปิดไฟล์เพื่อติดตั้งบน Android</li>
-            <li><strong>ช่องด้านข้างใน Chrome เดสก์ท็อป:</strong> โหลดส่วนเสริม <code>Chrome Side Panel Extension</code> จากช่องด้านข้างเพื่อปักหมุดแถบนี้ไว้ใน Chrome ทุกหน้าเว็บ</li>
-          </ol>
-        </article>
-      </section>
-    </main>
-
-    <!-- Backdrop for Mobile Slide-over -->
-    <div id="sideBackdrop" class="side-backdrop" aria-hidden="true"></div>
-
-    <!-- CHROME SIDE PANEL (ช่องด้านข้างใน Chrome ที่มีปุ่ม ติดตั้ง และ สร้างทางลัด) -->
-    <aside id="chromeSidepanel" class="chrome-sidepanel" aria-label="ช่องด้านข้าง Chrome สำหรับติดตั้งและสร้างทางลัด">
-      <div class="sp-header">
-        <div class="sp-title-wrap">
-          <div class="chrome-ring" aria-hidden="true"></div>
-          <div>
-            <div class="sp-title">ช่องด้านข้าง Chrome</div>
-            <div class="sp-sub">ติดตั้งแอป · สร้างทางลัด · PWA</div>
-          </div>
-        </div>
-        <button id="btnClosePanel" class="sp-close" type="button" title="พับช่องด้านข้าง">✕</button>
+        <button id="btnCloseSidebar" class="icon-btn" type="button" title="พับช่องด้านข้าง">✕</button>
       </div>
 
-      <div class="sp-body">
-        <!-- Quick Status -->
-        <div id="pwaStatusPill" class="status-pill">
-          <span class="dot"></span>
-          <span id="pwaStatusText">กำลังตรวจสอบความพร้อม Chrome PWA...</span>
+      <!-- Primary Sidebar Actions: New Chat + Chrome Install & Create Shortcut -->
+      <div class="sb-quick-actions">
+        <button id="btnNewChat" class="btn btn-primary" type="button">＋ แชท AI ใหม่</button>
+        <button id="btnInstallShortcut" class="btn btn-install" type="button">⚡ ติดตั้ง &amp; สร้างทางลัด Chrome</button>
+      </div>
+
+      <!-- Sidebar Tabs -->
+      <div class="sb-tabs">
+        <button class="sb-tab active" data-sbtab="chats" type="button">💬 แชท</button>
+        <button class="sb-tab" data-sbtab="files" type="button">📁 ไฟล์</button>
+        <button class="sb-tab" data-sbtab="settings" type="button">⚙ ตั้งค่า</button>
+      </div>
+
+      <!-- Sidebar Body -->
+      <div class="sb-content">
+        <!-- 1. Chats Pane -->
+        <div id="sbPaneChats" class="sb-pane active">
+          <div id="chatList"></div>
         </div>
 
-        <!-- Primary Action Card: Install & Create Shortcut -->
-        <div class="sp-card">
-          <div class="sp-card-label">
-            <span>ติดตั้งและสร้างทางลัด</span>
-            <span>v2.40.1</span>
+        <!-- 2. Files Pane -->
+        <div id="sbPaneFiles" class="sb-pane">
+          <div class="file-toolbar">
+            <button id="btnNewFile" class="btn btn-ghost btn-sm" type="button">＋ ไฟล์ใหม่</button>
+            <button id="btnImportFile" class="btn btn-ghost btn-sm" type="button">📂 นำเข้าไฟล์</button>
+            <button id="btnExportZip" class="btn btn-ghost btn-sm" type="button" style="grid-column:span 2;">⬇ ดาวน์โหลดโปรเจกต์ (.zip)</button>
           </div>
-
-          <div class="sp-stack">
-            <a
-              id="spInstallApkBtn"
-              class="btn btn-primary"
-              href="https://github.com/azcvyhnb-cpu/antigravity-web/releases/download/v2.40.1/Antigravity-v2.40.1.apk"
-              download="Antigravity-v2.40.1.apk"
-            >
-              ⬇ ติดตั้งแอป Antigravity (APK)
-            </a>
-
-            <button id="spInstallPwaBtn" class="btn btn-shortcut" type="button">
-              ⚡ สร้างทางลัด / ติดตั้งลง Chrome
-            </button>
-
-            <button id="spOpenInChromeBtn" class="btn btn-secondary" type="button">
-              🌐 เปิดหน้านี้ในแอป Chrome
-            </button>
-          </div>
-
-          <div id="shortcutGuide" class="shortcut-guide">
-            <strong>วิธีสร้างทางลัดใน Chrome ทันที:</strong>
-            <ol>
-              <li>แตะปุ่มเมนู <strong>⋮</strong> มุมขวาบนของ Chrome</li>
-              <li>เลือก <strong>เพิ่มลงในหน้าจอหลัก</strong> (หรือ <strong>บันทึกและแชร์ → สร้างทางลัด / ติดตั้งแอป</strong> บนคอมพิวเตอร์)</li>
-              <li>กด <strong>ติดตั้ง</strong> หรือ <strong>เพิ่ม</strong> ไอคอน Antigravity จะขึ้นบนหน้าจอทันที</li>
-            </ol>
-          </div>
+          <input id="fileImportInput" type="file" multiple hidden />
+          <div id="fileList"></div>
         </div>
 
-        <!-- Real Chrome Side Panel Extension (Desktop / Kiwi / Lemur) -->
-        <div class="sp-card">
-          <div class="sp-card-label">
-            <span>Chrome Side Panel Extension</span>
-            <span>MV3</span>
+        <!-- 3. Settings & Native App Pane -->
+        <div id="sbPaneSettings" class="sb-pane">
+          <div class="field">
+            <label for="cfgProvider">ผู้ให้บริการ AI (Provider)</label>
+            <select id="cfgProvider">
+              <option value="gemini">Google Gemini (มีโควต้าฟรี)</option>
+              <option value="openrouter">OpenRouter (มีหลายโมเดลฟรี)</option>
+              <option value="groq">Groq (เร็วมาก · ฟรี)</option>
+              <option value="deepseek">DeepSeek API</option>
+              <option value="openai">OpenAI (GPT-4o)</option>
+              <option value="ollama">Ollama / Custom URL</option>
+            </select>
           </div>
-          <p style="margin:0 0 10px; font-size:12.5px; color:var(--subtext);">
-            ติดตั้งเป็น <strong>ช่องด้านข้าง (Side Panel) จริงในแถบ Chrome</strong> เพื่อกดติดตั้งและสร้างทางลัดได้จากทุกหน้าเว็บ:
-          </p>
-          <a
-            id="spExtBtn"
-            class="btn btn-secondary"
-            href="./chrome-sidepanel-extension.zip"
-            download="antigravity-chrome-sidepanel.zip"
-          >
-            🧩 ดาวน์โหลด Chrome Side Panel (.zip)
-          </a>
-        </div>
 
-        <!-- Share & Copy Links -->
-        <div class="sp-card">
-          <div class="sp-card-label">
-            <span>คัดลอกลิงก์ &amp; แชร์</span>
-            <span>HTTPS</span>
+          <div class="field">
+            <label for="cfgModel">โมเดล (Model ID)</label>
+            <input id="cfgModel" type="text" placeholder="gemini-2.5-flash" />
           </div>
-          <div class="sp-stack">
-            <button id="btnCopyWebUrl" class="btn btn-secondary" type="button">🔗 คัดลอกลิงก์หน้าเว็บ</button>
-            <button id="btnCopyApkUrl" class="btn btn-secondary" type="button">📋 คัดลอกลิงก์โหลด APK ตรง</button>
-            <button id="btnShare" class="btn btn-secondary" type="button">📤 แชร์ให้เครื่องอื่น</button>
+
+          <div class="field" id="cfgBaseUrlWrap">
+            <label for="cfgBaseUrl">Endpoint URL</label>
+            <input id="cfgBaseUrl" type="text" placeholder="https://..." />
+          </div>
+
+          <div class="field">
+            <label for="cfgApiKey">API Key (เก็บเฉพาะในเครื่องคุณ)</label>
+            <input id="cfgApiKey" type="password" placeholder="วาง API Key ที่นี่..." autocomplete="off" />
+          </div>
+
+          <div class="field">
+            <label for="cfgSystem">System Prompt</label>
+            <textarea id="cfgSystem" rows="3"></textarea>
+          </div>
+
+          <button id="btnSaveSettings" class="btn btn-primary btn-sm" type="button">💾 บันทึกการตั้งค่า AI</button>
+
+          <div class="hint-box">
+            <strong>รับ API Key ฟรีใน 20 วินาที:</strong><br />
+            • Google Gemini: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a><br />
+            • OpenRouter: <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a><br />
+            • Groq: <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>
+          </div>
+
+          <div class="hint-box" style="margin-top:6px;">
+            <strong>ตัวแอป Android Native (ARM64 + Terminal):</strong><br />
+            <a href="https://github.com/azcvyhnb-cpu/antigravity-web/releases/download/v2.40.1/Antigravity-v2.40.1.apk" download="Antigravity-v2.40.1.apk">⬇ โหลด Antigravity-v2.40.1.apk (132 MB)</a><br />
+            <a href="./chrome-sidepanel-extension.zip" download="antigravity-chrome-sidepanel.zip">🧩 โหลด Chrome Side Panel Extension (.zip)</a>
           </div>
         </div>
+      </div>
+
+      <div class="sb-foot">
+        <div><span id="sbKeyDot" class="status-dot"></span><span id="sbKeyStatus">ยังไม่ได้ใส่ API Key</span></div>
+        <span>v2.40.2</span>
       </div>
     </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btnOpenSidebar" class="icon-btn" type="button" title="เปิดช่องด้านข้าง">☰</button>
+          <div class="view-switcher" role="tablist">
+            <button class="view-btn active" data-view="chat" type="button">💬 แชท AI</button>
+            <button class="view-btn" data-view="editor" type="button">📝 โค้ด</button>
+            <button class="view-btn" data-view="preview" type="button">▶ พรีวิว</button>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button id="btnModelPill" class="model-pill" type="button" title="ตั้งค่าโมเดล AI">⚙ ตั้งค่า AI</button>
+        </div>
+      </header>
+
+      <!-- VIEW 1: AI CHAT -->
+      <section id="viewChat" class="view-pane active">
+        <div id="chatScroll" class="chat-scroll">
+          <div id="chatContainer" class="chat-container"></div>
+        </div>
+
+        <div class="composer-wrap">
+          <div class="composer-inner">
+            <div id="attachRow" class="attach-row"></div>
+            <div class="composer-box">
+              <button id="btnAttach" class="icon-btn" type="button" title="แนบไฟล์หรือรูปภาพ">📎</button>
+              <input id="chatAttachInput" type="file" multiple hidden />
+              <textarea id="promptInput" rows="1" placeholder="พิมพ์สั่งงาน Antigravity... (เช่น สร้างเกม HTML, เขียนโค้ด Luau, แก้บั๊กไฟล์)"></textarea>
+              <button id="btnSend" class="btn btn-primary btn-sm" type="button">ส่ง</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: CODE EDITOR -->
+      <section id="viewEditor" class="view-pane">
+        <div class="editor-bar">
+          <span id="editorFilename" class="editor-filename">index.html</span>
+          <div class="editor-actions">
+            <button id="btnEditorSave" class="btn btn-ghost btn-sm" type="button">💾 บันทึก</button>
+            <button id="btnEditorRun" class="btn btn-install btn-sm" type="button">▶ รันพรีวิว</button>
+            <button id="btnEditorAskAi" class="btn btn-primary btn-sm" type="button">✨ ส่งให้ AI ตรวจ</button>
+            <button id="btnEditorDownload" class="btn btn-ghost btn-sm" type="button">⬇ โหลดไฟล์</button>
+          </div>
+        </div>
+        <textarea id="codeEditor" class="code-textarea" spellcheck="false"></textarea>
+      </section>
+
+      <!-- VIEW 3: LIVE PREVIEW -->
+      <section id="viewPreview" class="view-pane">
+        <div class="preview-bar">
+          <span style="font-size:13px; font-weight:700;">▶ Live Sandbox Preview</span>
+          <div class="editor-actions">
+            <button id="btnPreviewReload" class="btn btn-ghost btn-sm" type="button">↻ รีโหลด</button>
+            <button id="btnPreviewMobile" class="btn btn-ghost btn-sm" type="button">📱 โหมดมือถือ</button>
+            <button id="btnPreviewNewTab" class="btn btn-ghost btn-sm" type="button">↗ เปิดเต็มจอ</button>
+          </div>
+        </div>
+        <div id="previewStage" class="preview-stage">
+          <iframe id="previewFrame" class="preview-frame" sandbox="allow-scripts allow-forms allow-modals allow-popups"></iframe>
+        </div>
+        <div class="console-panel">
+          <div class="console-head">
+            <span>Console Output</span>
+            <button id="btnClearConsole" class="mini-btn" type="button">ล้าง</button>
+          </div>
+          <div id="consoleBody" class="console-body"></div>
+        </div>
+      </section>
+    </div>
   </div>
 
-  <!-- Floating Right-Edge Chrome Side Panel Handle -->
-  <button id="edgeHandle" class="edge-handle" type="button" aria-label="เปิดช่องด้านข้าง Chrome">
-    ◀ ช่องด้านข้าง · ติดตั้ง &amp; ทางลัด
-  </button>
+  <!-- Install / Shortcut Guide Modal -->
+  <div id="installModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>⚡ ติดตั้งและสร้างทางลัดบน Chrome</h3>
+      <p id="installModalDesc">
+        หากเบราว์เซอร์ยังไม่เด้งหน้าต่างติดตั้งอัตโนมัติ ให้ทำตาม 3 ขั้นตอนนี้ใน Google Chrome เพื่อสร้างไอคอนแอป Antigravity ตัวเต็มบนหน้าจอหลัก:
+      </p>
+      <div class="hint-box" style="margin-bottom:14px;">
+        <strong>บน Android Chrome:</strong><br />
+        1. แตะจุด 3 จุด <strong>⋮</strong> มุมขวาบนของ Chrome<br />
+        2. เลือก <strong>เพิ่มลงในหน้าจอหลัก</strong> (Add to Home screen)<br />
+        3. เลือก <strong>ติดตั้งแอป (Install)</strong> → ไอคอน Antigravity จะขึ้นบนหน้าจอ เปิดใช้งานเต็มจอทันที!<br /><br />
+        <strong>บน Chrome คอมพิวเตอร์:</strong><br />
+        คลิกไอคอน <strong>ติดตั้ง (⊕)</strong> ที่แถบ URL ด้านขวา หรือเมนู ⋮ → บันทึกและแชร์ → ติดตั้ง Antigravity / สร้างทางลัด
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
+        <button id="btnOpenChromeIntent" class="btn btn-install btn-sm" type="button">🌐 เปิดในแอป Chrome</button>
+        <button id="btnCloseInstallModal" class="btn btn-ghost btn-sm" type="button">ปิด</button>
+      </div>
+    </div>
+  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 

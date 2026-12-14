@@ -1,4 +1,4 @@
-const CACHE_NAME = "antigravity-web-v2.40.1-r1";
+const CACHE_NAME = "antigravity-web-studio-v2.40.2";
 const APP_SHELL = [
   "./",
   "./index.html",
