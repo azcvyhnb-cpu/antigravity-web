@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Antigravity Side Panel",
+  "version": "2.40.1",
+  "description": "ช่องด้านข้างใน Chrome สำหรับติดตั้ง Antigravity v2.40.1 และสร้างทางลัดบน Chrome",
+  "permissions": ["sidePanel", "tabs"],
+  "action": {
+    "default_title": "เปิดช่องด้านข้าง Antigravity"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "icons": {
+    "128": "icon-192.png"
+  }
+}

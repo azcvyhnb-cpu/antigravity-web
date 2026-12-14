@@ -1,0 +1,51 @@
+{
+  "id": "/antigravity-web/",
+  "name": "Antigravity for Android",
+  "short_name": "Antigravity",
+  "description": "ดาวน์โหลดและติดตั้ง Antigravity v2.40.1 (ARM64) พร้อมช่องด้านข้างใน Chrome สำหรับติดตั้งและสร้างทางลัด",
+  "lang": "th",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12",
+  "categories": ["developer", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "ติดตั้ง APK v2.40.1",
+      "short_name": "ติดตั้ง APK",
+      "description": "ดาวน์โหลดไฟล์ Antigravity-v2.40.1.apk ทันที",
+      "url": "./?action=install-apk",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "เปิดช่องด้านข้าง",
+      "short_name": "ช่องด้านข้าง",
+      "description": "เปิดช่องด้านข้างสำหรับติดตั้งและสร้างทางลัด",
+      "url": "./?panel=open",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

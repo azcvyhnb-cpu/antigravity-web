@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity — ช่องด้านข้าง Chrome</title>
+  <style>
+    :root { --bg:#0b0d12; --card:#151a26; --text:#f3f5fa; --sub:#a5b0c6; --border:rgba(255,255,255,.1); }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:16px; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai",sans-serif; }
+    .head { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+    .head img { width:44px; height:44px; border-radius:12px; border:1px solid var(--border); }
+    .title { font-size:16px; font-weight:700; }
+    .sub { font-size:12px; color:var(--sub); }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:12px; }
+    .btn { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:12px 14px; border-radius:11px; font-size:13.5px; font-weight:700; text-decoration:none; border:1px solid transparent; cursor:pointer; margin-bottom:9px; }
+    .btn:last-child { margin-bottom:0; }
+    .primary { background:linear-gradient(135deg,#5c9eff,#7d6bff); color:#fff; }
+    .green { background:rgba(61,214,140,.15); color:#bdf7da; border-color:rgba(61,214,140,.4); }
+    .sec { background:#202738; color:#f3f5fa; border-color:var(--border); }
+    .note { font-size:12px; color:var(--sub); line-height:1.5; margin:0; }
+  </style>
+</head>
+<body>
+  <div class="head">
+    <img src="icon-192.png" alt="Antigravity" />
+    <div>
+      <div class="title">Antigravity v2.40.1</div>
+      <div class="sub">Chrome Side Panel · ติดตั้ง &amp; ทางลัด</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="btn primary" href="https://github.com/azcvyhnb-cpu/antigravity-web/releases/download/v2.40.1/Antigravity-v2.40.1.apk" target="_blank">
+      ⬇ ติดตั้งแอป Antigravity (APK 132 MB)
+    </a>
+    <a class="btn green" href="https://azcvyhnb-cpu.github.io/antigravity-web/?panel=open" target="_blank">
+      ⚡ เปิดเว็บ PWA &amp; สร้างทางลัด Chrome
+    </a>
+    <button id="btnCopy" class="btn sec" type="button">🔗 คัดลอกลิงก์หน้าเว็บ</button>
+  </div>
+
+  <div class="card">
+    <p class="note">
+      <strong>สร้างทางลัดบนหน้าจอ:</strong> กดปุ่มสีเขียวด้านบนเพื่อเปิดหน้าเว็บ แล้วกดปุ่ม <em>ติดตั้ง / สร้างทางลัด</em> หรือเมนู ⋮ → บันทึกและแชร์ → สร้างทางลัด ใน Chrome
+    </p>
+  </div>
+
+  <script>
+    document.getElementById("btnCopy").addEventListener("click", async () => {
+      await navigator.clipboard.writeText("https://azcvyhnb-cpu.github.io/antigravity-web/");
+      document.getElementById("btnCopy").textContent = "✓ คัดลอกลิงก์แล้ว";
+    });
+  </script>
+</body>
+</html>
